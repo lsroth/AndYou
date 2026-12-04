@@ -30,3 +30,25 @@ h3 { font-size: var(--text-lg); }
 
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: var(--space-3); top: var(--space-3); background: #fff; padding: var(--space-2); z-index: 10; }
+
+/* Hero */
+.hero { padding-block: var(--space-6); background: linear-gradient(180deg, color-mix(in srgb, var(--brand-accent) 8%, white), var(--color-surface)); }
+.hero .lead { font-size: var(--text-lg); max-width: 40rem; color: var(--color-ink-muted); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--text-sm); font-weight: 700; color: var(--brand-accent); margin-bottom: var(--space-2); }
+
+/* Karten als Links */
+a.card { color: inherit; text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
+a.card:hover { border-color: var(--brand-accent); transform: translateY(-2px); box-shadow: 0 6px 20px rgb(0 0 0 / 0.06); }
+.card__more { color: var(--brand-accent); font-weight: 600; }
+.stat { font-size: var(--text-xl); font-weight: 800; color: var(--brand-accent); display: block; }
+
+/* Ablauf-Schritte */
+.steps-grid { counter-reset: step; }
+.steps-grid > * { counter-increment: step; }
+.steps-grid > *::before { content: counter(step); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--brand-accent); color: #fff; font-weight: 700; margin-bottom: var(--space-2); }
+
+/* Call-to-Action-Band */
+.cta-band { background: var(--brand-accent); color: var(--brand-accent-contrast); border-radius: var(--radius); padding: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; }
+.cta-band h2 { margin: 0; }
+.cta-band .btn { background: #fff; color: var(--brand-accent); border-color: #fff; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
