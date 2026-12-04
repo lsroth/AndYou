@@ -13,7 +13,7 @@ npm install        # einmalig
 npm run dev        # startet die Seite lokal
 ```
 
-Dann im Browser öffnen: **http://localhost:4321**. Änderungen an den Dateien erscheinen sofort, ohne Neuladen. Beenden mit `Strg + C`.
+Dann im Browser öffnen: **http://127.0.0.1:4321** (oder http://localhost:4321). Änderungen an den Dateien erscheinen sofort, ohne Neuladen. Beenden mit `Strg + C`.
 
 | Befehl | Zweck |
 |---|---|
