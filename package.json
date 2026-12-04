@@ -1,0 +1,12 @@
+{
+  "name": "and-you",
+  "private": true,
+  "description": "Webseiten der & You Gruppe (Immo & You, Real Estate & You, Performance & You)",
+  "workspaces": ["packages/*", "sites/*"],
+  "scripts": {
+    "dev": "npm run dev -w sites/immo-and-you",
+    "build": "npm run build --workspaces --if-present",
+    "preview": "npm run preview -w sites/immo-and-you"
+  },
+  "engines": { "node": ">=20.3" }
+}

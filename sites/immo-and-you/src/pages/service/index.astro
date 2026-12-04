@@ -1,0 +1,29 @@
+---
+import Layout from "../../components/Layout.astro";
+import { contact } from "../../data/site";
+const tiles = [
+  { title: "Schaden melden", text: "Geführt, mit Foto-Upload. Notfälle sofort per Telefon.", href: "/service/schaden-melden" },
+  { title: "Zählerstand übermitteln", text: "Kommt in Phase 2.", href: null },
+  { title: "Bescheinigungen & Anträge", text: "Wohnungsgeberbestätigung, Untervermietung, Tierhaltung – kommt in Phase 2.", href: null },
+  { title: "Hausordnung & FAQ", text: "Kommt in Phase 2.", href: null },
+];
+---
+<Layout title="Service für Mieter:innen" description="Schaden melden, Notfallnummern und Service-Anliegen für Mieter:innen von Immo & You.">
+  <section class="section">
+    <div class="container">
+      <h1>Service für Mieter:innen und Bewohner:innen</h1>
+      <div class="notice notice--danger">
+        <strong>Notfall?</strong> Rohrbruch, Gasgeruch, Stromausfall: 24h-Notdienst
+        <a href={`tel:${contact.emergencyPhone.replace(/\s/g, "")}`}><strong>{contact.emergencyPhone}</strong></a>.
+        Bei Gasgeruch zuerst das Haus verlassen und 112 rufen.
+      </div>
+      <div class="grid" style="margin-top: var(--space-5)">
+        {tiles.map((t) => t.href ? (
+          <a class="card" href={t.href} style="color:inherit;text-decoration:none"><h2>{t.title}</h2><p>{t.text}</p></a>
+        ) : (
+          <div class="card muted"><h2>{t.title}</h2><p>{t.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

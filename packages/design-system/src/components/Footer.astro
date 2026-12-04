@@ -1,0 +1,27 @@
+---
+import type { BrandConfig } from "./BaseLayout.astro";
+interface Props { brand: BrandConfig }
+const { brand } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© {year} {brand.name}</p>
+    <nav aria-label="Rechtliches">
+      <ul>
+        {brand.legalNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <!-- Später: Marken-Switcher mit Links zu allen & You Seiten -->
+    <p class="site-footer__group">Ein Unternehmen der &amp; You Gruppe</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-ink); color: #fff; padding-block: var(--space-5); margin-top: var(--space-6); }
+  .site-footer__inner { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; align-items: center; }
+  .site-footer a { color: #fff; }
+  ul { display: flex; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+  p { margin: 0; }
+  .site-footer__group { width: 100%; font-size: var(--text-sm); opacity: 0.75; }
+</style>

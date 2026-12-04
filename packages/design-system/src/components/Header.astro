@@ -1,0 +1,32 @@
+---
+import type { BrandConfig } from "./BaseLayout.astro";
+interface Props { brand: BrandConfig }
+const { brand } = Astro.props;
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo">{brand.name}</a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        {brand.nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current.startsWith(item.href) && item.href !== "/" ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {brand.cta && <a class="btn btn--primary" href={brand.cta.href}>{brand.cta.label}</a>}
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--color-border); }
+  .site-header__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding-block: var(--space-3); }
+  .site-header__logo { font-weight: 800; font-size: var(--text-lg); color: var(--color-ink); text-decoration: none; margin-right: auto; }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--color-ink); text-decoration: none; }
+  nav a[aria-current="page"] { color: var(--brand-accent); font-weight: 600; }
+</style>

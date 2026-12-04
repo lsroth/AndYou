@@ -1,0 +1,14 @@
+---
+import Layout from "../components/Layout.astro";
+import TallyEmbed from "../components/TallyEmbed.astro";
+---
+<Layout title="Angebot anfordern" description="In 60 Sekunden zum Angebot für Ihre Hausverwaltung.">
+  <section class="section">
+    <div class="container">
+      <h1>Ihr Angebot in 60 Sekunden</h1>
+      <p class="muted">Ein paar kurze Fragen zu Ihrem Objekt, danach können Sie direkt ein 15-minütiges Erstgespräch buchen.</p>
+      <!-- Ablauf: docs/03-automatisierungen.md, Abschnitt A -->
+      <TallyEmbed title="Angebots-Fragebogen" />
+    </div>
+  </section>
+</Layout>

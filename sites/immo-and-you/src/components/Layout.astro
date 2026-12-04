@@ -1,0 +1,11 @@
+---
+import BaseLayout from "@and-you/design-system/components/BaseLayout.astro";
+import { brand } from "../data/site";
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const noindex = import.meta.env.PUBLIC_NOINDEX === "true";
+---
+<BaseLayout brand={brand} title={title} description={description} noindex={noindex}>
+  <slot />
+</BaseLayout>

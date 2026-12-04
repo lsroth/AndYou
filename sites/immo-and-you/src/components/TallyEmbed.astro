@@ -1,0 +1,32 @@
+---
+// Bettet ein Tally-Formular ein. Ohne formId wird ein Platzhalter angezeigt.
+// DSGVO: Das Formular wird erst nach Klick geladen (Zwei-Klick-Lösung).
+interface Props { formId?: string; title: string }
+const { formId, title } = Astro.props;
+---
+<div class="tally card">
+  {formId ? (
+    <div data-tally-id={formId}>
+      <p>{title}: Zum Laden des Formulars wird eine Verbindung zu Tally (tally.so) hergestellt. Details in unserer <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+      <button type="button" class="btn btn--primary" data-tally-load>Formular laden</button>
+    </div>
+  ) : (
+    <p class="muted">Platzhalter: Hier wird das Formular „{title}“ (Tally) eingebunden.</p>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-tally-load]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest<HTMLElement>("[data-tally-id]");
+      if (!wrap) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://tally.so/embed/${wrap.dataset.tallyId}?alignLeft=1&hideTitle=1&dynamicHeight=1`;
+      iframe.title = "Formular";
+      iframe.width = "100%";
+      iframe.height = "600";
+      iframe.style.border = "0";
+      wrap.replaceChildren(iframe);
+    });
+  });
+</script>

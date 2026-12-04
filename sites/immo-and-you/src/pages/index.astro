@@ -1,0 +1,61 @@
+---
+import Layout from "../components/Layout.astro";
+import { contact, services } from "../data/site";
+---
+<Layout
+  title="Immo & You"
+  description={`Digitale, transparente Hausverwaltung in ${contact.region}: WEG-, Miet- und Gewerbeverwaltung.`}
+>
+  <section class="section">
+    <div class="container">
+      <h1>Digitale, transparente Hausverwaltung in {contact.region}</h1>
+      <p class="muted lead">WEG-, Miet- und Gewerbeverwaltung: persönlich betreut, digital organisiert.</p>
+
+      <div class="grid switch">
+        <a class="card switch__card" href="/leistungen">
+          <h2>Ich bin Eigentümer:in</h2>
+          <p>Leistungen, Verwalterwechsel und Angebot in 60 Sekunden.</p>
+        </a>
+        <a class="card switch__card" href="/service">
+          <h2>Ich bin Mieter:in</h2>
+          <p>Schaden melden, Zählerstand, Bescheinigungen und Notfallnummern.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Darauf können Sie sich verlassen</h2>
+      <!-- TODO: echte Vertrauenssignale (Einheiten, Zertifikate, Bewertungen) -->
+      <div class="grid">
+        <div class="card"><strong>[XXX]</strong><br />verwaltete Einheiten</div>
+        <div class="card"><strong>Erlaubnis nach § 34c GewO</strong><br />geprüft und versichert</div>
+        <div class="card"><strong>[Bewertung]</strong><br />von Eigentümer:innen</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Unsere Leistungen</h2>
+      <div class="grid">
+        {services.map((s) => (
+          <a class="card" href={`/leistungen/${s.slug}`}>
+            <h3>{s.title}</h3>
+            <p>{s.teaser}</p>
+          </a>
+        ))}
+      </div>
+      <p><a class="btn btn--primary" href="/angebot">Angebot anfordern</a></p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .lead { font-size: var(--text-lg); max-width: 40rem; }
+  .switch { margin-top: var(--space-5); }
+  .switch__card { text-decoration: none; color: inherit; border-width: 2px; }
+  .switch__card:hover { border-color: var(--brand-accent); }
+  a.card { color: inherit; text-decoration: none; }
+</style>

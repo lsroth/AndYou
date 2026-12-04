@@ -1,0 +1,42 @@
+---
+import "../styles/base.css";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+
+export interface NavItem { label: string; href: string }
+export interface BrandConfig {
+  /** Schlüssel für die Akzentfarbe, z. B. "immo" */
+  key: string;
+  name: string;
+  nav: NavItem[];
+  legalNav: NavItem[];
+  cta?: NavItem;
+}
+
+interface Props {
+  brand: BrandConfig;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { brand, title, description, noindex = false } = Astro.props;
+const fullTitle = title === brand.name ? title : `${title} | ${brand.name}`;
+---
+<!doctype html>
+<html lang="de" data-brand={brand.key}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <Header brand={brand} />
+    <main id="inhalt"><slot /></main>
+    <Footer brand={brand} />
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "@and-you/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles/*": "./src/styles/*",
+    "./components/*": "./src/components/*"
+  },
+  "peerDependencies": { "astro": "^5.0.0" }
+}
