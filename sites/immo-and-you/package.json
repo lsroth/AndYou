@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@and-you/design-system": "*",
+    "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/react": "^4.4.2",
     "@astrojs/sitemap": "^3.2.0",
     "@keystatic/astro": "^6.0.0",

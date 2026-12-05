@@ -1,39 +1,75 @@
 # 07 – CMS (Keystatic)
 
-Redakteure pflegen Inhalte über **Keystatic**, eine Bearbeitungsoberfläche im Browser. Gespeichert wird in Dateien unter `sites/immo-and-you/content/`, die wie der Code in Git versioniert sind.
+Redakteure pflegen Inhalte über **Keystatic** im Browser. Gespeichert wird in Dateien unter `sites/immo-and-you/content/`, versioniert in Git.
 
-## Lokal bearbeiten (Stand heute)
-
-1. `npm run dev` im Projektordner
-2. **http://127.0.0.1:4321/keystatic** öffnen
-3. Bearbeiten → **Speichern** → Änderung ist sofort unter http://127.0.0.1:4321 sichtbar
-4. Änderungen per Git committen und pushen (ab Phase „Online-Pflege“ macht das Keystatic selbst)
+| | Online | Lokal |
+|---|---|---|
+| Adresse | `https://immo-and-you.myloeffel-8fe.workers.dev/keystatic` (später `https://immo-and-you.de/keystatic`) | `http://127.0.0.1:4321/keystatic` nach `npm run dev` |
+| Login | Cloudflare Access + GitHub-Konto mit Schreibrecht auf `lsroth/AndYou` | keiner |
+| Speichern | Commit auf `main` → Cloudflare baut neu → nach ca. 1–2 Min. live | schreibt direkt in die Dateien, danach selbst committen |
 
 ## Was im CMS pflegbar ist
 
-| Bereich | Inhalte | Datei(en) |
+| Bereich | Inhalte |
+|---|---|
+| Kontakt & Einstellungen | Region, Telefon, E-Mail, Notdienstnummer, Geschäftszeiten |
+| Startseite | Überschrift, Einleitung, Eigentümer-/Mieter-Weiche, Vertrauenssignale, Ablauf-Schritte, Aufruf-Text |
+| Leistungen | Titel, URL, Reihenfolge, Kurzbeschreibung, Leistungsliste, Fließtext; neue Leistungen anlegen |
+| Verwalterwechsel | Überschrift, Einleitung, Schritte, Muster-Beschluss (Text + PDF-Upload) |
+| Angebot anfordern | Überschrift, Einleitung, Tally-Formular-ID |
+| Service für Mieter | Notfall-Hinweise, Kacheln, Texte der Schadensmeldung, Tally-Formular-ID |
+| Einfache Seiten | **Impressum, Datenschutz, Barrierefreiheit**, Über uns; neue Seiten anlegen |
+
+Noch im Code: Navigation (`src/data/site.ts`). Eine neue „Einfache Seite“ ist sofort unter ihrer URL erreichbar, erscheint aber erst in der Navigation, wenn sie dort eingetragen ist.
+
+**Platzhalter finden:** Alles in eckigen Klammern (`[Region]`, `[XXX]`, `[TODO …]`) und die Telefonnummern `+49 000 …` müssen vor dem Launch ersetzt werden.
+
+## Einmalige Einrichtung der Online-Pflege
+
+### 1. GitHub-App anlegen (lokal, ca. 5 Min.)
+
+```bash
+cd /Users/lisa/IdeaProjects/andyou/sites/immo-and-you
+PUBLIC_KEYSTATIC_STORAGE=github npx astro dev
+```
+
+1. `http://127.0.0.1:4321/keystatic` öffnen → **„Create GitHub App“**
+2. Name vergeben (z. B. `immo-and-you-cms`), bei GitHub bestätigen
+3. Keystatic schreibt die Zugangsdaten in `sites/immo-and-you/.env` (wird **nicht** committet)
+4. App auf dem Repo `lsroth/AndYou` installieren. Das muss der Owner des Repos (`lsroth`) tun bzw. bestätigen.
+5. Server mit `Strg + C` beenden
+
+### 2. Online-Adresse in der GitHub-App eintragen
+
+GitHub → Settings → Developer settings → GitHub Apps → App → **Callback URL** ergänzen:
+
+```
+https://immo-and-you.myloeffel-8fe.workers.dev/api/keystatic/github/oauth/callback
+```
+
+Nach dem Launch zusätzlich `https://immo-and-you.de/api/keystatic/github/oauth/callback`.
+
+### 3. Zugangsdaten bei Cloudflare hinterlegen
+
+Werte aus `sites/immo-and-you/.env` übernehmen:
+
+| Wo in Cloudflare | Name | Typ |
 |---|---|---|
-| Kontakt & Einstellungen | Region, Telefon, E-Mail, Notdienstnummer, Geschäftszeiten | `content/einstellungen.yaml` |
-| Startseite | Überschrift, Einleitung, Vertrauenssignale, Ablauf-Schritte, Aufruf-Text | `content/startseite.yaml` |
-| Leistungen | Titel, URL, Reihenfolge, Kurzbeschreibung, Leistungsliste, Fließtext; neue Leistungen anlegen | `content/leistungen/*.mdoc` |
-| Einfache Seiten | Über uns, Impressum, Datenschutz, Barrierefreiheit; neue Seiten anlegen (`/<url>`) | `content/seiten/*.mdoc` |
+| Worker → Settings → **Variables and Secrets** | `KEYSTATIC_GITHUB_CLIENT_ID` | Secret |
+| ebenda | `KEYSTATIC_GITHUB_CLIENT_SECRET` | Secret |
+| ebenda | `KEYSTATIC_SECRET` | Secret |
+| Worker → Settings → **Build → Variables and secrets** | `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | Text |
 
-Noch im Code (bei Bedarf ins CMS verschieben): Navigation (`src/data/site.ts`), Verwalterwechsel, Service-Seiten, Texte der Eigentümer-/Mieter-Weiche.
+Danach unter *Deployments* neu deployen (oder einen beliebigen Commit pushen).
 
-> Eine neue „Einfache Seite“ ist sofort unter ihrer URL erreichbar, erscheint aber erst in der Navigation, wenn sie in `src/data/site.ts` eingetragen wird.
+### 4. Redakteure freischalten
+
+- GitHub-Konto anlegen lassen und als Collaborator (Schreibrecht) zu `lsroth/AndYou` einladen
+- E-Mail-Adresse in der Cloudflare-Access-Regel erlauben
 
 ## Technik
 
-- `keystatic.config.ts` – Inhaltsmodell (welche Felder es gibt)
-- `src/lib/content.ts` – liest die Inhalte beim Build
-- Das CMS ist nur im Dev-Server aktiv. Die veröffentlichte Seite bleibt rein statisch, ohne Admin-Bereich und ohne Server.
-
-## Online-Pflege (nächster Schritt, abhängig von Hosting-Entscheidung)
-
-Damit Redakteure ohne lokale Installation arbeiten können:
-
-1. Storage in `keystatic.config.ts` auf `{ kind: "github", repo: "lsroth/AndYou" }` umstellen.
-2. Einen kleinen Server-Teil für `/keystatic` bereitstellen: Astro-Adapter des gewählten Hosters, das CMS z. B. unter `cms.immo-and-you.de`. Die öffentliche Seite bleibt statisch.
-3. GitHub-App anlegen (Keystatic führt beim ersten Aufruf durch die Einrichtung), Secrets beim Hoster hinterlegen: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
-4. Jede Person, die Inhalte pflegt, braucht ein GitHub-Konto mit Zugriff auf das Repo.
-5. Workflow: Redakteur speichert im CMS → Commit/Branch in GitHub → Preview/Staging → Freigabe → live (siehe [05 Go-Live-Prozess](05-go-live-prozess.md)).
+- `keystatic.config.ts`: Inhaltsmodell und Speicherort (online GitHub, lokal Dateien)
+- `src/lib/content.ts`: liest die Inhalte beim Build
+- Alle Seiten sind statisch. Nur `/keystatic` und `/api/keystatic` laufen als Cloudflare Worker (`@astrojs/cloudflare`).
+- Nach dem Launch: `/keystatic` auf der Hauptdomain zusätzlich per Cloudflare Access schützen (Pfad-Regel), auch wenn ohne GitHub-Schreibrecht ohnehin nichts gespeichert werden kann.

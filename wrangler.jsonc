@@ -1,13 +1,16 @@
-// Cloudflare-Deployment (Workers mit statischen Dateien)
+// Cloudflare-Deployment: statische Seiten + Worker für das CMS (/keystatic)
 // "name" muss exakt dem Projektnamen im Cloudflare-Dashboard entsprechen.
 {
   "name": "immo-and-you",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./sites/immo-and-you/dist/_worker.js/index.js",
   // Testadresse *.workers.dev und Vorschau-URLs je Branch (geschützt per Cloudflare Access)
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./sites/immo-and-you/dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true }
 }

@@ -1,25 +1,20 @@
 ---
 import Layout from "../../components/Layout.astro";
-import { getSettings } from "../../lib/content";
+import { getSettings, reader } from "../../lib/content";
 const contact = await getSettings();
-const tiles = [
-  { title: "Schaden melden", text: "Geführt, mit Foto-Upload. Notfälle sofort per Telefon.", href: "/service/schaden-melden" },
-  { title: "Zählerstand übermitteln", text: "Kommt in Phase 2.", href: null },
-  { title: "Bescheinigungen & Anträge", text: "Wohnungsgeberbestätigung, Untervermietung, Tierhaltung – kommt in Phase 2.", href: null },
-  { title: "Hausordnung & FAQ", text: "Kommt in Phase 2.", href: null },
-];
+const page = await reader.singletons.service.readOrThrow();
 ---
 <Layout title="Service für Mieter:innen" description="Schaden melden, Notfallnummern und Service-Anliegen für Mieter:innen von Immo & You.">
   <section class="section">
     <div class="container">
-      <h1>Service für Mieter:innen und Bewohner:innen</h1>
+      <h1>{page.title}</h1>
       <div class="notice notice--danger">
-        <strong>Notfall?</strong> Rohrbruch, Gasgeruch, Stromausfall: 24h-Notdienst
+        <strong>{page.emergencyNotice}</strong>
         <a href={contact.emergencyTel}><strong>{contact.emergencyPhone}</strong></a>.
-        Bei Gasgeruch zuerst das Haus verlassen und 112 rufen.
+        {page.gasWarning}
       </div>
       <div class="grid" style="margin-top: var(--space-5)">
-        {tiles.map((t) => t.href ? (
+        {page.tiles.map((t) => t.href ? (
           <a class="card" href={t.href}><h2>{t.title}</h2><p>{t.text}</p></a>
         ) : (
           <div class="card muted"><h2>{t.title}</h2><p>{t.text}</p></div>

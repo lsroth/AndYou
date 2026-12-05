@@ -1,0 +1,22 @@
+title: Service für Mieter:innen und Bewohner:innen
+emergencyNotice: 'Notfall? Rohrbruch, Gasgeruch, Stromausfall: 24h-Notdienst'
+gasWarning: Bei Gasgeruch zuerst das Haus verlassen und 112 rufen.
+tiles:
+  - title: Schaden melden
+    text: Geführt, mit Foto-Upload. Notfälle sofort per Telefon.
+    href: /service/schaden-melden
+  - title: Zählerstand übermitteln
+    text: Kommt in Phase 2.
+    href: ''
+  - title: Bescheinigungen & Anträge
+    text: Wohnungsgeberbestätigung, Untervermietung, Tierhaltung – kommt in Phase 2.
+    href: ''
+  - title: Hausordnung & FAQ
+    text: Kommt in Phase 2.
+    href: ''
+damageIntro: ''
+emergencyExamples: >-
+  Zum Beispiel Wasser tritt aus, Gasgeruch, Stromausfall in der ganzen Wohnung,
+  Heizungsausfall im Winter.
+damageFormHint: Bitte wählen Sie die Kategorie und laden Sie Fotos hoch – das spart Rückfragen.
+tallyFormId: ''

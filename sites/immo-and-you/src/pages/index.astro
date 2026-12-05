@@ -18,13 +18,13 @@ const services = await getServices();
 
       <div class="grid switch">
         <a class="card switch__card" href="/leistungen">
-          <h2>Ich bin Eigentümer:in</h2>
-          <p class="muted">Leistungen, Verwalterwechsel und Angebot in 60 Sekunden.</p>
+          <h2>{home.ownerTitle}</h2>
+          <p class="muted">{home.ownerText}</p>
           <span class="card__more">Zu den Leistungen →</span>
         </a>
         <a class="card switch__card" href="/service">
-          <h2>Ich bin Mieter:in</h2>
-          <p class="muted">Schaden melden, Notfallnummer, Bescheinigungen.</p>
+          <h2>{home.tenantTitle}</h2>
+          <p class="muted">{home.tenantText}</p>
           <span class="card__more">Zum Service →</span>
         </a>
       </div>

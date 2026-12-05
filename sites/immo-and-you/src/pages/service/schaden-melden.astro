@@ -1,18 +1,20 @@
 ---
 import Layout from "../../components/Layout.astro";
 import TallyEmbed from "../../components/TallyEmbed.astro";
-import { getSettings } from "../../lib/content";
+import { getSettings, reader } from "../../lib/content";
 const contact = await getSettings();
+const page = await reader.singletons.service.readOrThrow();
 const tel = contact.emergencyTel;
 ---
 <Layout title="Schaden melden" description="Schäden schnell und vollständig melden – mit Foto-Upload und Notfall-Weiche.">
   <section class="section">
     <div class="container">
       <h1>Schaden melden</h1>
+      {page.damageIntro && <p class="muted">{page.damageIntro}</p>}
 
       <fieldset class="card triage">
         <legend><strong>Ist es ein akuter Notfall?</strong></legend>
-        <p class="muted">Zum Beispiel Wasser tritt aus, Gasgeruch, Stromausfall in der ganzen Wohnung, Heizungsausfall im Winter.</p>
+        <p class="muted">{page.emergencyExamples}</p>
         <label><input type="radio" name="emergency" value="yes" /> Ja, akuter Notfall</label>
         <label><input type="radio" name="emergency" value="no" /> Nein</label>
       </fieldset>
@@ -20,13 +22,13 @@ const tel = contact.emergencyTel;
       <div id="emergency" class="notice notice--danger" hidden>
         <p><strong>Bitte rufen Sie sofort den 24h-Notdienst an:</strong></p>
         <p><a class="btn btn--primary" href={tel}>{contact.emergencyPhone} anrufen</a></p>
-        <p>Bei Gasgeruch: Haus verlassen, kein Licht schalten, 112 rufen.</p>
+        <p>{page.gasWarning}</p>
       </div>
 
       <div id="form" hidden>
-        <p class="muted">Bitte wählen Sie die Kategorie und laden Sie Fotos hoch – das spart Rückfragen.</p>
+        <p class="muted">{page.damageFormHint}</p>
         <!-- Ablauf: docs/03-automatisierungen.md, Abschnitt B -->
-        <TallyEmbed title="Schadensmeldung" />
+        <TallyEmbed title="Schadensmeldung" formId={page.tallyFormId || undefined} />
       </div>
     </div>
   </section>

@@ -14,7 +14,7 @@ npm run dev        # startet die Seite lokal
 ```
 
 Dann im Browser öffnen: **http://127.0.0.1:4321** (oder http://localhost:4321).
-Inhalte bearbeiten (CMS): **http://127.0.0.1:4321/keystatic** Änderungen an den Dateien erscheinen sofort, ohne Neuladen. Beenden mit `Strg + C`.
+Inhalte bearbeiten (CMS): **http://127.0.0.1:4321/keystatic** – online unter `/keystatic` der Live-Seite ([Anleitung](docs/07-cms.md)) Änderungen an den Dateien erscheinen sofort, ohne Neuladen. Beenden mit `Strg + C`.
 
 | Befehl | Zweck |
 |---|---|

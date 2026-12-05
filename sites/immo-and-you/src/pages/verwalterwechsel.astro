@@ -1,26 +1,24 @@
 ---
 import Layout from "../components/Layout.astro";
-const steps = [
-  { title: "Kostenloses Erstgespräch", text: "Wir lernen Ihr Objekt kennen und erstellen ein Angebot." },
-  { title: "Kündigung des bisherigen Verwalters", text: "Wir sagen Ihnen, welche Fristen gelten. Bei WEGs: Abberufung per Beschluss (jederzeit möglich, § 26 WEG)." },
-  { title: "Beschluss bzw. Vertrag", text: "WEG: Bestellung per Beschluss in der Eigentümerversammlung. Wir stellen einen Muster-Beschluss bereit." },
-  { title: "Übergabe", text: "Wir fordern alle Unterlagen beim Vorverwalter an und kümmern uns um Konten, Verträge und Dienstleister." },
-  { title: "Start", text: "Alle Eigentümer:innen und Mieter:innen erhalten Zugang zu unserem digitalen Portal." },
-];
+import { reader } from "../lib/content";
+const page = await reader.singletons.verwalterwechsel.readOrThrow();
 ---
 <Layout title="Verwalterwechsel" description="So einfach wechseln Sie Ihre Hausverwaltung zu Immo & You – Schritt für Schritt.">
   <section class="section">
     <div class="container">
-      <h1>Verwalterwechsel – einfacher als gedacht</h1>
-      <p class="muted">Den Großteil der Arbeit übernehmen wir. <!-- TODO: juristisch prüfen lassen --></p>
+      <h1>{page.title}</h1>
+      {page.intro && <p class="muted">{page.intro}</p>}
       <ol class="steps">
-        {steps.map((s) => <li><h2>{s.title}</h2><p>{s.text}</p></li>)}
+        {page.steps.map((s) => <li><h2>{s.title}</h2><p>{s.text}</p></li>)}
       </ol>
-      <div class="card">
-        <h2>Muster-Beschluss für WEGs</h2>
-        <p class="muted">TODO: Muster-Beschluss als PDF bereitstellen.</p>
-      </div>
-      <p><a class="btn btn--primary" href="/angebot">Jetzt Angebot anfordern</a></p>
+      {(page.templateTitle || page.templateFile) && (
+        <div class="card">
+          <h2>{page.templateTitle}</h2>
+          {page.templateText && <p class="muted">{page.templateText}</p>}
+          {page.templateFile && <a class="btn btn--secondary" href={page.templateFile} download>Muster-Beschluss herunterladen (PDF)</a>}
+        </div>
+      )}
+      <div class="btn-row"><a class="btn btn--primary" href="/angebot">Jetzt Angebot anfordern</a></div>
     </div>
   </section>
 </Layout>

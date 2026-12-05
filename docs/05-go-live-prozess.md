@@ -21,7 +21,7 @@
 
 Anforderungen: EU-Rechenzentrum, AVV verfügbar, Preview-Deployments pro PR, kostenloses SSL, Weiterleitungen konfigurierbar.
 
-**Entschieden: Cloudflare** (Workers mit statischen Dateien), verbunden mit dem GitHub-Repo. Konfiguration: `wrangler.jsonc` im Repo-Root.
+**Entschieden: Cloudflare** (Worker mit statischen Dateien, das CMS läuft im Worker), verbunden mit dem GitHub-Repo. Konfiguration: `wrangler.jsonc` im Repo-Root. CMS-Secrets: siehe [07 CMS](07-cms.md#3-zugangsdaten-bei-cloudflare-hinterlegen).
 
 | Einstellung im Dashboard | Wert |
 |---|---|

@@ -14,7 +14,8 @@
 - [ ] Angebots-Funnel (Tally) + n8n → CRM → Cal.com
 - [ ] Schadensmeldung (Tally) mit Notfall-Weiche
 - [ ] Rechtstexte
-- [ ] CMS online bereitstellen (GitHub-Modus, siehe [07 CMS](07-cms.md))
+- [x] CMS online bereitstellen (Code), alle Platzhalter- und Rechtstexte pflegbar
+- [ ] GitHub-App + Secrets einrichten (siehe [07 CMS](07-cms.md#einmalige-einrichtung-der-online-pflege))
 - [ ] Go-Live nach [05 Go-Live-Prozess](05-go-live-prozess.md)
 
 ## Phase 2 – Mieterportal & Self-Service
