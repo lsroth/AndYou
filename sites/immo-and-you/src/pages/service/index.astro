@@ -1,6 +1,7 @@
 ---
 import Layout from "../../components/Layout.astro";
-import { contact } from "../../data/site";
+import { getSettings } from "../../lib/content";
+const contact = await getSettings();
 const tiles = [
   { title: "Schaden melden", text: "Geführt, mit Foto-Upload. Notfälle sofort per Telefon.", href: "/service/schaden-melden" },
   { title: "Zählerstand übermitteln", text: "Kommt in Phase 2.", href: null },
@@ -14,7 +15,7 @@ const tiles = [
       <h1>Service für Mieter:innen und Bewohner:innen</h1>
       <div class="notice notice--danger">
         <strong>Notfall?</strong> Rohrbruch, Gasgeruch, Stromausfall: 24h-Notdienst
-        <a href={`tel:${contact.emergencyPhone.replace(/\s/g, "")}`}><strong>{contact.emergencyPhone}</strong></a>.
+        <a href={contact.emergencyTel}><strong>{contact.emergencyPhone}</strong></a>.
         Bei Gasgeruch zuerst das Haus verlassen und 112 rufen.
       </div>
       <div class="grid" style="margin-top: var(--space-5)">

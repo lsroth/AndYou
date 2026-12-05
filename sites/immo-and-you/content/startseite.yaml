@@ -1,0 +1,22 @@
+eyebrow: Hausverwaltung in [Region]
+title: Digitale, transparente Hausverwaltung, persönlich betreut
+lead: >-
+  WEG-, Miet- und Gewerbeverwaltung mit klaren Prozessen, schnellen
+  Reaktionszeiten und einem Portal, in dem Sie jederzeit alles finden.
+trust:
+  - value: '[XXX]'
+    label: verwaltete Einheiten
+  - value: '[24 h]'
+    label: Reaktionszeit auf Anfragen
+  - value: § 34c
+    label: GewO-Erlaubnis & Vermögensschadenhaftpflicht
+  - value: '[4,9 ★]'
+    label: Bewertung von Eigentümer:innen
+steps:
+  - title: Angebot anfordern
+    text: 60-Sekunden-Fragebogen zu Ihrem Objekt.
+  - title: Erstgespräch
+    text: 15 Minuten, direkt online gebucht.
+  - title: Wechsel
+    text: Wir übernehmen die Übergabe vom Vorverwalter.
+ctaTitle: Bereit für eine Hausverwaltung, die mitdenkt?

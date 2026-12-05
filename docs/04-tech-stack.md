@@ -11,11 +11,10 @@
 | Terminbuchung | **Cal.com** | Calendly | Open Source, EU-Hosting möglich |
 | Verwaltersoftware + Portal | offen: Domus, ImmoWare24, Objego, Casavi, Matera | – | Früh prüfen, Portal kommt als `portal.immo-and-you.de` |
 | Analytics | cookieless (z. B. Plausible, Matomo ohne Cookies) | – | Kein Cookie-Banner-Zwang für Analytics |
-| Inhaltspflege (optional, Phase 2) | Headless-CMS (z. B. Decap CMS, Storyblok) | – | Falls Nicht-Entwickler Inhalte pflegen sollen |
+| Inhaltspflege | **Keystatic** (Git-basiert) | Decap CMS, Storyblok | Inhalte bleiben im Repo, kostenlos, siehe [07 CMS](07-cms.md) |
 
 ## Offene Entscheidungen
 
 - [ ] Hosting-Anbieter
 - [ ] CRM
 - [ ] Verwaltersoftware (bestimmt Portal + Ticket-Integration)
-- [ ] Braucht das Team ein CMS zur Inhaltspflege ab Tag 1?

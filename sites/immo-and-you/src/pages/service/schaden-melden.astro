@@ -1,8 +1,9 @@
 ---
 import Layout from "../../components/Layout.astro";
 import TallyEmbed from "../../components/TallyEmbed.astro";
-import { contact } from "../../data/site";
-const tel = `tel:${contact.emergencyPhone.replace(/\s/g, "")}`;
+import { getSettings } from "../../lib/content";
+const contact = await getSettings();
+const tel = contact.emergencyTel;
 ---
 <Layout title="Schaden melden" description="Schäden schnell und vollständig melden – mit Foto-Upload und Notfall-Weiche.">
   <section class="section">

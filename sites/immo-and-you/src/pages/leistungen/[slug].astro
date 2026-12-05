@@ -1,11 +1,14 @@
 ---
 import Layout from "../../components/Layout.astro";
-import { services } from "../../data/site";
+import { getServices, renderMarkdoc } from "../../lib/content";
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const services = await getServices();
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service } = Astro.props;
+const { node } = await service.content();
+const body = renderMarkdoc(node);
 ---
 <Layout title={service.title} description={service.teaser}>
   <section class="section">
@@ -13,12 +16,17 @@ const { service } = Astro.props;
       <p><a href="/leistungen">← Alle Leistungen</a></p>
       <h1>{service.title}</h1>
       <p class="muted">{service.teaser}</p>
-      <h2>Das übernehmen wir</h2>
-      <ul>{service.items.map((item) => <li>{item}</li>)}</ul>
-      <p>
+      {service.items.length > 0 && (
+        <>
+          <h2>Das übernehmen wir</h2>
+          <ul>{service.items.map((item) => <li>{item}</li>)}</ul>
+        </>
+      )}
+      <div class="prose" set:html={body} />
+      <div class="btn-row">
         <a class="btn btn--primary" href="/angebot">Angebot anfordern</a>
         <a class="btn btn--secondary" href="/verwalterwechsel">So funktioniert der Wechsel</a>
-      </p>
+      </div>
     </div>
   </section>
 </Layout>

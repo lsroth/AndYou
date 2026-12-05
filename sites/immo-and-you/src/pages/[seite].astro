@@ -1,0 +1,21 @@
+---
+// Einfache Seiten aus dem CMS (Über uns, Impressum, Datenschutz, …)
+import Layout from "../components/Layout.astro";
+import { reader, renderMarkdoc } from "../lib/content";
+
+export async function getStaticPaths() {
+  const pages = await reader.collections.seiten.all();
+  return pages.map(({ slug, entry }) => ({ params: { seite: slug }, props: { page: entry } }));
+}
+const { page } = Astro.props;
+const { node } = await page.content();
+const body = renderMarkdoc(node);
+---
+<Layout title={page.title} description={page.description}>
+  <section class="section">
+    <div class="container prose">
+      <h1>{page.title}</h1>
+      <Fragment set:html={body} />
+    </div>
+  </section>
+</Layout>

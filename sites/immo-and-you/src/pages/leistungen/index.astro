@@ -1,6 +1,7 @@
 ---
 import Layout from "../../components/Layout.astro";
-import { services } from "../../data/site";
+import { getServices } from "../../lib/content";
+const services = await getServices();
 ---
 <Layout title="Leistungen" description="WEG-Verwaltung, Mietverwaltung und Gewerbeverwaltung von Immo & You.">
   <section class="section">
@@ -10,7 +11,8 @@ import { services } from "../../data/site";
         {services.map((s) => (
           <a class="card" href={`/leistungen/${s.slug}`}>
             <h2>{s.title}</h2>
-            <p>{s.teaser}</p>
+            <p class="muted">{s.teaser}</p>
+            <span class="card__more">Mehr erfahren →</span>
           </a>
         ))}
       </div>

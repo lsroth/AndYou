@@ -3,6 +3,7 @@
 ## Phase 0 – Grundlagen (jetzt)
 - [x] Repo, Projektstruktur, Planungsdokumente
 - [x] Design-System-Grundgerüst, Seitengerüst Immo & You
+- [x] CMS (Keystatic) lokal, Inhalte von Startseite, Leistungen, einfachen Seiten und Kontaktdaten pflegbar
 - [ ] ADR-001 (Astro) freigeben
 - [ ] Domains sichern
 - [ ] Offene Entscheidungen: Hosting, CRM, Verwaltersoftware
@@ -13,6 +14,7 @@
 - [ ] Angebots-Funnel (Tally) + n8n → CRM → Cal.com
 - [ ] Schadensmeldung (Tally) mit Notfall-Weiche
 - [ ] Rechtstexte
+- [ ] CMS online bereitstellen (GitHub-Modus, siehe [07 CMS](07-cms.md))
 - [ ] Go-Live nach [05 Go-Live-Prozess](05-go-live-prozess.md)
 
 ## Phase 2 – Mieterportal & Self-Service
@@ -20,7 +22,6 @@
 - [ ] Ticket-Integration Schadensmeldung
 - [ ] Self-Service-Formulare (Zählerstand, SEPA, Anträge)
 - [ ] KI-FAQ-Assistent (DSGVO-Prüfung)
-- [ ] Optional: CMS für Inhaltspflege
 
 ## Phase 3 – & You Gruppe
 - [ ] `sites/and-you` (Holding) + Marken-Switcher im Footer

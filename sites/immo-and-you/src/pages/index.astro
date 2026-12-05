@@ -1,16 +1,20 @@
 ---
 import Layout from "../components/Layout.astro";
-import { contact, services } from "../data/site";
+import { getServices, getSettings, reader } from "../lib/content";
+
+const settings = await getSettings();
+const home = await reader.singletons.startseite.readOrThrow();
+const services = await getServices();
 ---
 <Layout
   title="Immo & You"
-  description={`Digitale, transparente Hausverwaltung in ${contact.region}: WEG-, Miet- und Gewerbeverwaltung.`}
+  description={`Digitale, transparente Hausverwaltung in ${settings.region}: WEG-, Miet- und Gewerbeverwaltung.`}
 >
   <section class="hero">
     <div class="container">
-      <p class="eyebrow">Hausverwaltung in {contact.region}</p>
-      <h1>Digitale, transparente Hausverwaltung, persönlich betreut</h1>
-      <p class="lead">WEG-, Miet- und Gewerbeverwaltung mit klaren Prozessen, schnellen Reaktionszeiten und einem Portal, in dem Sie jederzeit alles finden.</p>
+      <p class="eyebrow">{home.eyebrow}</p>
+      <h1>{home.title}</h1>
+      <p class="lead">{home.lead}</p>
 
       <div class="grid switch">
         <a class="card switch__card" href="/leistungen">
@@ -27,18 +31,16 @@ import { contact, services } from "../data/site";
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container">
-      <h2>Darauf können Sie sich verlassen</h2>
-      <!-- TODO: echte Vertrauenssignale (Einheiten, Zertifikate, Bewertungen) -->
-      <div class="grid">
-        <div class="card"><span class="stat">[XXX]</span>verwaltete Einheiten</div>
-        <div class="card"><span class="stat">24 h</span>Reaktionszeit auf Anfragen</div>
-        <div class="card"><span class="stat">§ 34c</span>GewO-Erlaubnis &amp; Vermögensschadenhaftpflicht</div>
-        <div class="card"><span class="stat">[4,9 ★]</span>Bewertung von Eigentümer:innen</div>
+  {home.trust.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Darauf können Sie sich verlassen</h2>
+        <div class="grid">
+          {home.trust.map((t) => <div class="card"><span class="stat">{t.value}</span>{t.label}</div>)}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">
@@ -55,22 +57,22 @@ import { contact, services } from "../data/site";
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container">
-      <h2>In drei Schritten zu Immo &amp; You</h2>
-      <div class="grid steps-grid">
-        <div class="card"><h3>Angebot anfordern</h3><p class="muted">60-Sekunden-Fragebogen zu Ihrem Objekt.</p></div>
-        <div class="card"><h3>Erstgespräch</h3><p class="muted">15 Minuten, direkt online gebucht.</p></div>
-        <div class="card"><h3>Wechsel</h3><p class="muted">Wir übernehmen die Übergabe vom Vorverwalter.</p></div>
+  {home.steps.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <h2>In {home.steps.length} Schritten zu Immo &amp; You</h2>
+        <div class="grid steps-grid">
+          {home.steps.map((s) => <div class="card"><h3>{s.title}</h3><p class="muted">{s.text}</p></div>)}
+        </div>
+        <p><a href="/verwalterwechsel">So funktioniert der Verwalterwechsel im Detail →</a></p>
       </div>
-      <p><a href="/verwalterwechsel">So funktioniert der Verwalterwechsel im Detail →</a></p>
-    </div>
-  </section>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">
       <div class="cta-band">
-        <h2>Bereit für eine Hausverwaltung, die mitdenkt?</h2>
+        <h2>{home.ctaTitle}</h2>
         <a class="btn" href="/angebot">Angebot anfordern</a>
       </div>
     </div>

@@ -27,6 +27,6 @@ Statische Webseiten mit **Astro** in einem **Monorepo**: ein gemeinsames Design-
 - Inhalte ändern erfordert ohne CMS Entwicklerkenntnisse → bei Bedarf Git-basiertes CMS (Decap) oder Headless-CMS nachrüsten.
 - Kein visueller Editor für Marketing.
 
-## Wiedervorlage
+## Nachtrag 2026-12-05
 
-Wenn das Team Inhalte regelmäßig selbst pflegen will: CMS-Anbindung in Phase 2 einplanen.
+Der Nachteil „keine Inhaltspflege ohne Entwickler“ ist durch das Git-basierte CMS **Keystatic** behoben (siehe [07 CMS](../07-cms.md)). Offen ist die Online-Pflege, die von der Hosting-Entscheidung abhängt.

@@ -52,3 +52,8 @@ a.card:hover { border-color: var(--brand-accent); transform: translateY(-2px); b
 .cta-band h2 { margin: 0; }
 .cta-band .btn { background: #fff; color: var(--brand-accent); border-color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+
+/* Fließtext aus dem CMS */
+.prose { max-width: 48rem; }
+.prose h2 { margin-top: var(--space-5); }
+.prose article > :first-child { margin-top: 0; }
