@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Webseite | **Astro** (statische Seiten, Monorepo) | Webflow, WordPress + Bricks | Siehe [ADR-001](entscheidungen/ADR-001-astro-statt-webflow-wordpress.md) |
 | Design-System | `packages/design-system` (CSS-Tokens + Astro-Komponenten) | – | Einmal bauen, für jede Marke wiederverwenden |
-| Hosting | offen: EU-Static-Hosting | siehe [05 Go-Live](05-go-live-prozess.md#hosting) | Günstig, schnell, DSGVO-tauglich |
+| Hosting | **Cloudflare** (Workers + statische Dateien) | – | Domain bereits dort, Preview je Branch, siehe [05 Go-Live](05-go-live-prozess.md#hosting) |
 | Formulare | **Tally.so** (eingebettet) | Typeform, eigene Formulare | Bedingte Logik, Datei-Upload, Webhooks |
 | Automatisierung | **n8n** (selbst gehostet, DE) | Make.com | DSGVO, keine Kosten pro Ausführung |
 | CRM | offen: HubSpot oder Pipedrive | – | Entscheidung nach Vertriebsprozess |
@@ -15,6 +15,5 @@
 
 ## Offene Entscheidungen
 
-- [ ] Hosting-Anbieter
 - [ ] CRM
 - [ ] Verwaltersoftware (bestimmt Portal + Ticket-Integration)

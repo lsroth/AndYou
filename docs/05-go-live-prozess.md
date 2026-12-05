@@ -21,14 +21,28 @@
 
 Anforderungen: EU-Rechenzentrum, AVV verfügbar, Preview-Deployments pro PR, kostenloses SSL, Weiterleitungen konfigurierbar.
 
-Kandidaten (zu prüfen): deutscher/europäischer Static-Hoster mit Git-Anbindung oder eigener Server (z. B. Hetzner) mit Deployment über GitHub Actions. **Entscheidung offen** → als ADR-002 festhalten.
+**Entschieden: Cloudflare** (Workers mit statischen Dateien), verbunden mit dem GitHub-Repo. Konfiguration: `wrangler.jsonc` im Repo-Root.
+
+| Einstellung im Dashboard | Wert |
+|---|---|
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler versions upload` |
+| Root directory | `/` (leer lassen) |
+| Preview builds | an (Preview-URL je Branch/PR) |
+| Build-Variable bis zum Launch | `PUBLIC_NOINDEX=true` (danach entfernen) |
+
+- Push auf `main` → Produktion, andere Branches → Preview-URL.
+- Preview-URLs mit Cloudflare Access schützen. Bis Impressum/Datenschutz fertig sind, auch die Hauptdomain schützen oder noch nicht verbinden.
+- Rollback: im Dashboard unter *Deployments* eine frühere Version aktivieren.
+- To-do: AVV mit Cloudflare abschließen (Data Processing Addendum im Dashboard), Cloudflare in der Datenschutzerklärung nennen.
 
 ## Ablauf bis zum ersten Go-Live (MVP)
 
 | # | Schritt | Verantwortlich | Status |
 |---|---|---|---|
 | 1 | Domains registrieren (alle Marken + Varianten) | Geschäftsführung | ☐ |
-| 2 | Hoster wählen, AVV abschließen | Tech | ☐ |
+| 2 | Hoster wählen (Cloudflare ✓), AVV abschließen | Tech | ☐ |
 | 3 | Inhalte liefern (siehe Sitemap „fehlende Inhalte“) | Team | ☐ |
 | 4 | Tally-Formulare bauen (Angebot, Schadensmeldung) | Tech | ☐ |
 | 5 | n8n + CRM + Cal.com verbinden, Testläufe | Tech | ☐ |

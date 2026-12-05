@@ -1,0 +1,10 @@
+// Cloudflare-Deployment (Workers mit statischen Dateien)
+// "name" muss exakt dem Projektnamen im Cloudflare-Dashboard entsprechen.
+{
+  "name": "immo-and-you",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./sites/immo-and-you/dist",
+    "not_found_handling": "404-page"
+  }
+}
