@@ -3,6 +3,9 @@
 {
   "name": "immo-and-you",
   "compatibility_date": "2026-12-01",
+  // Testadresse *.workers.dev und Vorschau-URLs je Branch (geschützt per Cloudflare Access)
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./sites/immo-and-you/dist",
     "not_found_handling": "404-page"
