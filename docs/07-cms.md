@@ -34,7 +34,7 @@ PUBLIC_KEYSTATIC_STORAGE=github npx astro dev
 ```
 
 1. `http://127.0.0.1:4321/keystatic` öffnen → **„Create GitHub App“**
-2. Name vergeben (z. B. `immo-and-you-cms`), bei GitHub bestätigen
+2. Name vergeben (z. B. `immo-and-you-cms`). Im Feld für die Online-Adresse (Deployed URL) `https://immo-and-you.myloeffel-8fe.workers.dev` eintragen, dann ist Schritt 2 unten schon erledigt. Bei GitHub bestätigen.
 3. Keystatic schreibt die Zugangsdaten in `sites/immo-and-you/.env` (wird **nicht** committet)
 4. App auf dem Repo `lsroth/AndYou` installieren. Das muss der Owner des Repos (`lsroth`) tun bzw. bestätigen.
 5. Server mit `Strg + C` beenden
@@ -66,6 +66,14 @@ Danach unter *Deployments* neu deployen (oder einen beliebigen Commit pushen).
 
 - GitHub-Konto anlegen lassen und als Collaborator (Schreibrecht) zu `lsroth/AndYou` einladen
 - E-Mail-Adresse in der Cloudflare-Access-Regel erlauben
+
+## Fehlerbilder
+
+| Meldung | Ursache |
+|---|---|
+| „CMS noch nicht eingerichtet“ beim Öffnen von `/keystatic` | Secrets bei Cloudflare fehlen oder falsch (Schritt 3), danach neu deployen |
+| GitHub meldet „redirect_uri is not associated“ | Callback URL fehlt in der GitHub-App (Schritt 2) |
+| „Repo not found“ im CMS | App nicht auf `lsroth/AndYou` installiert oder kein Schreibrecht |
 
 ## Technik
 
