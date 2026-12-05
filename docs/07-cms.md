@@ -58,7 +58,10 @@ Werte aus `sites/immo-and-you/.env` übernehmen:
 | Worker → Settings → **Variables and Secrets** | `KEYSTATIC_GITHUB_CLIENT_ID` | Secret |
 | ebenda | `KEYSTATIC_GITHUB_CLIENT_SECRET` | Secret |
 | ebenda | `KEYSTATIC_SECRET` | Secret |
-| Worker → Settings → **Build → Variables and secrets** | `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | Text |
+
+Der App-Name (`PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`) ist nicht geheim und steht in `sites/immo-and-you/.env.production` im Repo.
+
+Per Kommandozeile (nach `npx wrangler login`): `npx wrangler secret put <NAME>`.
 
 Danach unter *Deployments* neu deployen (oder einen beliebigen Commit pushen).
 
